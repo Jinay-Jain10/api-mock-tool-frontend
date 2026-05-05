@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { io } from 'socket.io-client';
 import api from '../api';
 
-const SOCKET_URL = 'http://localhost:4000';
+const SOCKET_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
 
 export function useSocket(workspaceId) {
   const [logs, setLogs] = useState([]);

@@ -5,6 +5,8 @@ import RouteBuilder from '../components/RouteBuilder';
 import RequestLogPanel from '../components/RequestLogPanel';
 import { ArrowLeft, ExternalLink, Settings } from 'lucide-react';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+
 export default function WorkspaceEditor() {
   const { slug } = useParams();
   const { currentWorkspace, fetchWorkspaceBySlug, isLoading } = useWorkspaceStore();
@@ -18,7 +20,7 @@ export default function WorkspaceEditor() {
     return <div className="flex h-screen items-center justify-center bg-slate-50">Loading workspace...</div>;
   }
 
-  const mockUrl = `http://localhost:4000/mock/${currentWorkspace.slug}`;
+  const mockUrl = `${BASE_URL}/mock/${currentWorkspace.slug}`;
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">

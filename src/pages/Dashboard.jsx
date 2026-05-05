@@ -4,6 +4,8 @@ import { useWorkspaceStore } from '../store/workspaceStore';
 import { useAuthStore } from '../store/authStore';
 import { Plus, Server, Activity, Clock, Copy, Trash2 } from 'lucide-react';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+
 export default function Dashboard() {
   const { workspaces, fetchWorkspaces, createWorkspace, deleteWorkspace, isLoading } = useWorkspaceStore();
   const { user, logout } = useAuthStore();
@@ -31,7 +33,7 @@ export default function Dashboard() {
   };
 
   const copyUrl = (slug) => {
-    navigator.clipboard.writeText(`http://localhost:4000/mock/${slug}`);
+    navigator.clipboard.writeText(`${BASE_URL}/mock/${slug}`);
   };
 
   return (
@@ -92,7 +94,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center text-sm text-slate-500 mb-6 bg-slate-50 p-2 rounded relative z-10">
-                  <span className="truncate flex-1">http://localhost:4000/mock/{ws.slug}</span>
+                  <span className="truncate flex-1">{BASE_URL}/mock/{ws.slug}</span>
                   <button onClick={() => copyUrl(ws.slug)} className="ml-2 text-slate-400 hover:text-indigo-600" title="Copy URL">
                     <Copy size={14} />
                   </button>
